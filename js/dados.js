@@ -1,6 +1,6 @@
 /* Dados fictícios, regras e armazenamento. Tudo fica neste navegador. */
 window.DB=(()=>{
-const CHAVE='mesa_v2';
+const CHAVE='mesa_campanha_2';
 const EXP=['Verde Vivo','Raiz Orgânica','Ponte Digital','Estúdio Norte','Vértice Solar','Trama Brasil','Casa Aurora','Pausa Boa','Lumen Saúde','Mar Aberto','Grão Fino','Nuvem Clara','Pedra Lisa','Atlas Educação','Órbita','Fio de Ouro','Rota Sul','Brisa Móveis','Ciclo Verde','Prumo','Selo Azul','Horizonte Agro','Lince','Folha Nova','Tinta Viva','Polo Têxtil','Cais Logística','Âmbar','Faro Seguros','Vila Doce','Onda Sonora','Marco Zero','Ipê Florestal','Quinta Arte','Rede Viva','Sabiá','Bússola','Cume Outdoor','Lótus','Trilha Bikes','Barro Cru','Janela Alta','Doca Nove','Sal Marinho','Pátio Azul','Vento Leste','Oca Design','Farol Verde','Jardim Sete','Lã e Linho','Cobre Vivo','Mirante','Papel Pardo','Luz Mansa','Serra Clara','Boa Prosa','Tijolo Só','Ladrilho','Rio Manso','Mesa Posta','Fruta Rara','Couro Bom','Telha Nova','Casa Exemplo'];
 const AUT=['Caio Nogueira','Nina Carvalho','Rafael Costa','Marina Duarte','Theo Almeida','Lia Martins','Bruno Siqueira','Helena Prado','Davi Rocha','Clara Menezes','Igor Pacheco','Sofia Ramos','Pedro Vasques','Ana Lobo','Gustavo Faria','Isabela Teles','Leo Barros','Júlia Freire','Mateus Pinho','Laura Quintana','Otávio Reis','Beatriz Melo','Renan Dias','Carla Vidal','Hugo Sales','Paula Brito','Vitor Lemos','Elisa Moura','Samuel Cruz','Manu Teixeira','Diego Aguiar','Tânia Rezende','Fábio Sena','Rita Calado','Alan Ferraz','Bianca Luz','Ciro Matos','Dora Nunes','Enzo Paiva','Flávia Gouveia'];
 const FISCAIS=['Marina Alves','Camila Azevedo','Rafael Lima','Beatriz Souza'];
@@ -15,7 +15,7 @@ let D,seq=0;
 const id=p=>p+(++D.seq).toString(36);
 const agora=()=>new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',','');
 const estandes=(ev,n,base,emps)=>{for(let i=0;i<n;i++)D.estandes.push({id:id('s'),ev,n:base+i,exp:emps?EXP[(i+(base%7)*(base>200?5:0))%EXP.length]:'',emp:emps?emps(i,base+i):null,prob:null})};
-const semente=()=>{D={v:2,seq:0,user:null,ev:'e1',eventos:[],empresas:[],estandes:[],docs:[],dec:{},avisos:[],off:[],offline:false,log:[]};
+const semente=()=>{D={v:3,seq:0,user:null,ev:'e1',eventos:[],empresas:[],estandes:[],docs:[],dec:{},avisos:[],off:[],offline:false,log:[]};
  EMP.forEach(([i,nome,rg],k)=>D.empresas.push({id:i,nome,cnpj:'00.000.000/0001-'+(10+k),uf:i==='duna'?'RS':'SP',reg:rg,fiscal:FISCAIS[(k+1)%4],email:'contato@'+i+'.exemplo',hist:[]}));
  emp('nexo').hist.push({ev:'Mostra Exemplo 2026',q:'out 2026',t:'3 estandes sem registro',res:false});
  emp('xyz').hist.push({ev:'Mostra Exemplo 2026',q:'out 2026',t:'5 estandes, corrigidos em 12 dias',res:true});
@@ -77,7 +77,7 @@ const avisar=ev=>D.empresas.filter(e=>doEv(ev).some(s=>s.emp===e.id&&(confirmado
 const falta=ev=>avisar(ev).filter(e=>!aviso(e.id,ev)&&doEv(ev).some(s=>s.emp===e.id&&confirmados(s).length));
 const soltos=ev=>D.docs.filter(d=>d.ev===ev&&!d.est&&!d.dup);
 const salvar=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(D))}catch(e){}};
-const abrir=()=>{try{const x=JSON.parse(localStorage.getItem(CHAVE));if(x&&x.v===2){D=x;return}}catch(e){}semente();salvar()};
+const abrir=()=>{try{const x=JSON.parse(localStorage.getItem(CHAVE));if(x&&x.v===3){D=x;return}}catch(e){}semente();salvar()};
 const zerar=()=>{const u=D.user;semente();D.user=u;salvar()};
 const log=(ic,t,ev,quem)=>D.log.unshift([agora(),quem||(D.user?D.user.nome:'Mesa'),ic,t,ev===undefined?D.ev:ev]);
 abrir();
